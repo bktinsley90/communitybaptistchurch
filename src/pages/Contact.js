@@ -314,6 +314,7 @@ const Contact = () => {
                       value={formData.message}
                       onChange={handleInputChange}
                       onBlur={() => setMessageTouched(true)}
+                      minLength={MIN_MESSAGE_LENGTH}
                       aria-describedby='message-length-help'
                       aria-invalid={messageTouched && formData.message.length < MIN_MESSAGE_LENGTH}
                       required
@@ -323,7 +324,7 @@ const Contact = () => {
                     <p
                       id='message-length-help'
                       role={messageTouched && formData.message.length < MIN_MESSAGE_LENGTH ? 'alert' : undefined}
-                      className={messageTouched && formData.message.length < MIN_MESSAGE_LENGTH ? 'text-red-700 mt-2' : 'text-gray-600 mt-2'}>
+                      className={messageTouched && formData.message.length < MIN_MESSAGE_LENGTH ? 'text-red-700 mt-2 font-semibold' : 'text-gray-600 mt-2 font-medium'}>
                       {MESSAGE_LENGTH_HELP}
                     </p>
                   </div>
