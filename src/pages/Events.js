@@ -115,7 +115,6 @@ const Events = () => {
   }
 
   const featuredEvents = displayEvents.filter((event) => event.is_featured);
-  const upcomingEvents = displayEvents.filter((event) => !event.is_featured);
 
   return (
     <div className='min-h-screen'>
@@ -306,18 +305,13 @@ const Events = () => {
             <h2 className='text-3xl font-bold mb-6'>Stay Connected</h2>
             <p className='text-xl text-gray-200 mb-8'>
               Don't miss out on upcoming events and announcements. Sign up for
-              our newsletter or follow us on social media.
+              our newsletter to stay connected.
             </p>
-            <div className='flex flex-col sm:flex-row gap-4 justify-center'>
+            <div className='flex justify-center'>
               <a
                 href='/contact'
                 className='bg-gold hover:bg-dark-gold text-royal-purple font-bold py-3 px-8 rounded-full transition-all duration-300'>
                 Subscribe to Newsletter
-              </a>
-              <a
-                href='#'
-                className='border-2 border-white text-white hover:bg-white hover:text-royal-purple font-bold py-3 px-8 rounded-full transition-all duration-300'>
-                Follow on Facebook
               </a>
             </div>
           </motion.div>
