@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { churchAPI } from '../services/api';
+import { MIN_MESSAGE_LENGTH, MESSAGE_LENGTH_HELP } from '../services/contactValidation';
 
 const Contact = () => {
   const [churchInfo, setChurchInfo] = useState(null);
@@ -12,6 +13,7 @@ const Contact = () => {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
+  const [messageTouched, setMessageTouched] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -46,13 +48,18 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
     setSubmitStatus(null);
+    setMessageTouched(true);
+    if (formData.message.length < MIN_MESSAGE_LENGTH) {
+      return;
+    }
+    setIsSubmitting(true);
 
     try {
       await churchAPI.submitContact(formData);
       setSubmitStatus('success');
       setFormData({ name: '', email: '', subject: '', message: '' });
+      setMessageTouched(false);
     } catch (error) {
       setSubmitStatus('error');
       console.error('Error submitting contact form:', error);
@@ -306,10 +313,19 @@ const Contact = () => {
                       name='message'
                       value={formData.message}
                       onChange={handleInputChange}
+                      onBlur={() => setMessageTouched(true)}
+                      aria-describedby='message-length-help'
+                      aria-invalid={messageTouched && formData.message.length < MIN_MESSAGE_LENGTH}
                       required
                       rows={6}
                       className='w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-royal-purple focus:border-transparent resize-vertical'
                       placeholder='Please share your message, questions, or prayer requests...'></textarea>
+                    <p
+                      id='message-length-help'
+                      role={messageTouched && formData.message.length < MIN_MESSAGE_LENGTH ? 'alert' : undefined}
+                      className={messageTouched && formData.message.length < MIN_MESSAGE_LENGTH ? 'text-red-700 mt-2' : 'text-gray-600 mt-2'}>
+                      {MESSAGE_LENGTH_HELP}
+                    </p>
                   </div>
 
                   <button
